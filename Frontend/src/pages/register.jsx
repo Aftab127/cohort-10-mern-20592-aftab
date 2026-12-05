@@ -310,7 +310,8 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
-import api from "../services/api";
+import api from "../services/api"; 
+import { Link } from "react-router-dom";
 
 const Register = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -329,15 +330,25 @@ const Register = () => {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
+  
   // Handle input changes
   const handleChange = (e) => {
     const { name, value } = e.target;
-
+  
     setFormData((prev) => ({
       ...prev,
       [name]: value,
     }));
+  
+    // Clear password mismatch error when either password field changes
+    if (
+      (name === "password" || name === "confirmPassword") &&
+      error === "Passwords do not match."
+    ) {
+      setError("");
+    }
   };
+  
 
   // Handle registration
   const handleSubmit = async (e) => {
@@ -478,7 +489,7 @@ const Register = () => {
 
               {/* FULL NAME */}
               <div>
-                <label className="block text-sm font-semibold text-slate-700 mb-0.5">
+                <label htmlFor="name" className="block text-sm font-semibold text-slate-700 mb-0.5">
                   Full Name
                 </label>
 
@@ -489,6 +500,7 @@ const Register = () => {
                   />
 
                   <input
+                    id="name"
                     type="text"
                     name="name"
                     value={formData.name}
@@ -505,7 +517,7 @@ const Register = () => {
 
               {/* EMAIL */}
               <div>
-                <label className="block text-sm font-semibold text-slate-700 mb-0.5">
+                <label htmlFor="email" className="block text-sm font-semibold text-slate-700 mb-0.5">
                   Email Address
                 </label>
 
@@ -516,6 +528,7 @@ const Register = () => {
                   />
 
                   <input
+                    id="email"
                     type="email"
                     name="email"
                     value={formData.email}
@@ -530,7 +543,7 @@ const Register = () => {
 
               {/* PASSWORD */}
               <div>
-                <label className="block text-sm font-semibold text-slate-700 mb-0.5">
+                <label htmlFor="password" className="block text-sm font-semibold text-slate-700 mb-0.5">
                   Password
                 </label>
 
@@ -541,6 +554,7 @@ const Register = () => {
                   />
 
                   <input
+                    id="password"
                     type={showPassword ? "text" : "password"}
                     name="password"
                     value={formData.password}
@@ -565,7 +579,7 @@ const Register = () => {
 
               {/* CONFIRM PASSWORD */}
               <div>
-                <label className="block text-sm font-semibold text-slate-700 mb-0.5">
+                <label htmlFor="confirmPassword" className="block text-sm font-semibold text-slate-700 mb-0.5">
                   Confirm Password
                 </label>
 
@@ -576,6 +590,7 @@ const Register = () => {
                   />
 
                   <input
+                    id="confirmPassword"
                     type={showConfirmPassword ? "text" : "password"}
                     name="confirmPassword"
                     value={formData.confirmPassword}
@@ -612,7 +627,25 @@ const Register = () => {
                   className="mt-1 h-4 w-4 rounded border-slate-300 accent-indigo-600 cursor-pointer"
                 />
 
-                <label
+
+                <label className="text-xs text-slate-500 leading-5 cursor-pointer">
+                  I agree to the{" "}
+                  <Link
+                    to="/terms"
+                    className="font-semibold text-indigo-600 hover:text-indigo-700"
+                  >
+                    Terms of Service
+                  </Link>{" "}
+                  and{" "}
+                  <Link
+                    to="/privacy-policy"
+                    className="font-semibold text-indigo-600 hover:text-indigo-700"
+                  >
+                    Privacy Policy
+                  </Link>
+                </label>
+
+                {/* <label
                   htmlFor="terms"
                   className="text-xs text-slate-500 leading-5 cursor-pointer"
                 >
@@ -624,7 +657,7 @@ const Register = () => {
                   <a href="#" className="font-semibold text-indigo-600 hover:text-indigo-700">
                     Privacy Policy
                   </a>.
-                </label>
+                </label> */}
               </div>
 
               {/* ERROR MESSAGE */}
@@ -665,7 +698,7 @@ const Register = () => {
               <p className="text-sm text-slate-500">
                 Already have an account?{" "}
                 <a
-                  href="/login"
+                  href=""
                   className="font-semibold text-indigo-600 hover:text-indigo-700 transition-colors"
                 >
                   Sign in

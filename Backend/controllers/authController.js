@@ -4,11 +4,49 @@ import logger from "../utils/logger.js";
 const register = async (req, res, next) => {
   try {
     const { name, email, password, confirmPassword } = req.body;
+    // Validate that all fields are strings
+      if (
+        typeof name !== "string" ||
+        typeof email !== "string" ||
+        typeof password !== "string" ||
+        typeof confirmPassword !== "string"
+      ) {
+        return res.status(400).json({
+          success: false,
+          message: "All fields are required",
+        });
+      }
+
+      // Check required fields
+      if (
+        !name.trim() ||
+        !email.trim() ||
+        !password.trim() ||
+        !confirmPassword.trim()
+      ) {
+        return res.status(400).json({
+          success: false,
+          message: "All fields are required",
+        });
+      }
+    
+    
     // Check required fields
-    if (!name || !email || !password || !confirmPassword) {
+    // if (!name || !email || !password || !confirmPassword) {
+    //   return res.status(400).json({
+    //     success: false,
+    //     message: "All fields are required",
+    //   });
+    // }
+
+    
+    // Validate name
+    const namePattern = /^[A-Za-z]+(?:[ '-][A-Za-z]+)*$/;
+
+    if (!namePattern.test(name.trim())) {
       return res.status(400).json({
         success: false,
-        message: "All fields are required",
+        message: "Name must contain only alphabetic characters",
       });
     }
 
